@@ -1,0 +1,107 @@
+import type { WorkflowBlueprint } from '@/lib/v2/types'
+
+export const WORKFLOW_V2_BLUEPRINT: WorkflowBlueprint = {
+  name: 'NexAI Orchestrator V2',
+  phases: [
+    {
+      id: 'kickoff',
+      name: 'Kickoff',
+      owner: 'orbit',
+      goal: 'Transformar el brief en direccion ejecutiva y criterios de exito.',
+      outputs: ['brief', 'strategy'],
+    },
+    {
+      id: 'architecture',
+      name: 'Architecture',
+      owner: 'arch',
+      goal: 'Definir arquitectura, contratos API y scaffold antes de implementar.',
+      outputs: ['architecture', 'api-contract', 'scaffold'],
+    },
+    {
+      id: 'contract-review',
+      name: 'Contract Review',
+      owner: 'orbit',
+      goal: 'Verificar que backend y frontend construyan sobre los mismos contratos.',
+      outputs: ['api-contract'],
+    },
+    {
+      id: 'implementation',
+      name: 'Implementation',
+      owner: 'back',
+      goal: 'Generar codigo sobre un scaffold compartido y artefactos consistentes.',
+      outputs: ['implementation', 'security'],
+    },
+    {
+      id: 'validation',
+      name: 'Validation',
+      owner: 'orbit',
+      goal: 'Ejecutar validacion deterministica antes de cualquier revision semantica final.',
+      outputs: ['review'],
+    },
+    {
+      id: 'review',
+      name: 'Review',
+      owner: 'orbit',
+      goal: 'Consolidar decisiones, riesgos y readiness para deploy.',
+      outputs: ['review'],
+    },
+  ],
+  artifactTypes: [
+    {
+      id: 'brief',
+      type: 'brief',
+      title: 'Project Brief',
+      owner: 'orbit',
+      description: 'Resumen del proyecto, metas y restricciones clave.',
+    },
+    {
+      id: 'strategy',
+      type: 'strategy',
+      title: 'Strategic Plan',
+      owner: 'orbit',
+      description: 'Plan ejecutivo con stack y prioridades de ejecucion.',
+    },
+    {
+      id: 'architecture',
+      type: 'architecture',
+      title: 'Architecture Spec',
+      owner: 'arch',
+      description: 'Documento tecnico con ADRs, modelo de datos y limites del sistema.',
+    },
+    {
+      id: 'api-contract',
+      type: 'api-contract',
+      title: 'API Contracts',
+      owner: 'arch',
+      description: 'Contratos que alinean backend y frontend antes de implementar.',
+    },
+    {
+      id: 'scaffold',
+      type: 'scaffold',
+      title: 'Scaffold Manifest',
+      owner: 'arch',
+      description: 'Manifest de archivos compartido entre implementadores.',
+    },
+    {
+      id: 'security',
+      type: 'security',
+      title: 'Security Constraints',
+      owner: 'sec',
+      description: 'Restricciones de seguridad transformables en checks accionables.',
+    },
+    {
+      id: 'implementation',
+      type: 'implementation',
+      title: 'Implementation Payload',
+      owner: 'back',
+      description: 'Codigo producido o corregido por los agentes implementadores.',
+    },
+    {
+      id: 'review',
+      type: 'review',
+      title: 'Review Verdict',
+      owner: 'orbit',
+      description: 'Resultado consolidado de validacion y revision final.',
+    },
+  ],
+}
